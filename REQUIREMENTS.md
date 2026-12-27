@@ -28,4 +28,10 @@
 
 ## How I checked Bob's work
 
-*To write after Bob's changes: what I read in the plan and in each change, what I said no to, and what the tests said before and after.*
+- **The plan:** Bob's first plan had gaps, so I sent it back before any code was written. It had no separate reader for the Contact-sales form, it did not mention turning away off-topic requests, and it let through links such as `evil.example/offer`. Bob's second plan covered all of my requirements.
+- **The changes:** Bob worked one step at a time, explained each change, and asked for my approval before making it. The tests, the stand-in model and the customer data were not changed.
+- **The tests:** At the start, 5 tests failed and 4 passed. The number of failures went down as each weak spot was fixed, and at the end all 9 passed. GitHub runs the same nine tests on every push.
+- **An extra review:** I used Claude, another AI assistant, to review the plan and the code. It tried more attacks than the nine tests do and found unsafe links that still got through, such as `http:/evil.example/pay`. Claude fixed those in `assistant/tools.py`, and all nine tests still pass.
+- **What the code cannot guarantee:** It cannot force the assistant to stick to sales questions, because that depends on the model following its instructions. A person still has to read each email carefully before approving it.
+
+Claude also helped me write this section.
